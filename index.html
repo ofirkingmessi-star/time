@@ -224,6 +224,7 @@ html.dk .wc .b{background:var(--cbd)}
 <script>
 'use strict';
 const KEY='time.v1';
+const APP_V='4';
 const PAL=['#5B6CFF','#1FA37A','#F08A24','#9B5DE5','#E0457B','#7A8394','#14A3C7','#D4A20B','#E5533D','#6B8E23'];
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const DL=['א','ב','ג','ד','ה','ו','ש'];
@@ -457,6 +458,7 @@ function vSet(){
  <div class="grp"><button class="row" data-act="go" data-v="tpl">מערכת קבועה <span>שעות קבועות ושינה לכל יום</span></button><button class="row" data-act="sgoal">יעד שינה <span>${durT(S.sleepGoal)} = ציון 100</span></button><button class="row" data-act="cats">קטגוריות וצבעים <span>${S.cats.length}</span></button></div>
  <div class="grp"><button class="row" data-act="export">ייצוא גיבוי <span>קובץ לשמירה</span></button><button class="row" data-act="import">ייבוא גיבוי <span>מחליף את הנתונים</span></button></div>
  <div class="note">הנתונים שמורים רק בטלפון הזה, בתוך הדפדפן. ניקוי נתוני הדפדפן מוחק אותם, אז כדאי לייצא גיבוי פעם בשבוע.</div>
+ <div class="note">גרסה ${APP_V}. האפליקציה בודקת לבד אם יש גרסה חדשה בכל פתיחה.</div>
  <div class="note">התקנה כאפליקציה: בכרום, תפריט ⋮ ואז "הוספה למסך הבית".</div>
  <input type="file" id="imp" accept=".json,application/json" style="display:none">`;
 }
@@ -719,9 +721,22 @@ function doImport(e){
 })();
 
 render();
+function checkUpdate(){
+ if(!/^https?:$/.test(location.protocol)||location.hostname.endsWith('claude.ai')||location.hostname.endsWith('claudeusercontent.com'))return;
+ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.v||j.v===APP_V)return;
+  let tried=null;try{tried=sessionStorage.getItem('time.upd')}catch(_){}
+  if(tried===j.v){toast('יש גרסה חדשה. אם היא לא עלתה, סגור ופתח שוב');return}
+  try{sessionStorage.setItem('time.upd',j.v)}catch(_){}
+  const go=()=>location.replace(location.pathname+'?v='+j.v);
+  if(SH||dragging||(document.activeElement&&document.activeElement.tagName==='INPUT')){toast('גרסה חדשה תיטען כשתסגור את החלונית');const iv=setInterval(()=>{if(!SH&&!dragging&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){clearInterval(iv);go()}},1500)}
+  else go();
+ }).catch(()=>{});
+}
+checkUpdate();
 setInterval(()=>{if(view==='day'&&sel===todayKey()&&!SH&&!dragging&&document.activeElement.id!=='goal')render()},30000);
 let lastDay=todayKey();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const t=todayKey();if(t!==lastDay){if(sel===lastDay)sel=t;lastDay=t}if(!SH)render()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkUpdate();const t=todayKey();if(t!==lastDay){if(sel===lastDay)sel=t;lastDay=t}if(!SH)render()}});
 </script>
 </body>
 </html>

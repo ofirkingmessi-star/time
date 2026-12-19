@@ -206,6 +206,12 @@ html.dk .wc .b{background:var(--cbd)}
 #slr::-moz-range-progress{height:10px;border-radius:5px;background:var(--sc,var(--acc))}
 #slr::-moz-range-thumb{width:26px;height:26px;border-radius:15px;background:var(--card);border:3px solid var(--sc,var(--acc))}
 .slt{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:-6px}
+.nchip{border:1.5px dashed var(--line2);background:none;color:var(--mute)}
+.ncw{margin-top:10px;background:var(--card2);border-radius:16px;padding:10px 12px}
+.ncr{display:flex;gap:8px;align-items:center}
+.ncr input{flex:1;border:0;border-bottom:1.5px solid var(--line2);background:none;font-size:16px;padding:8px 2px;outline:none;min-width:0}
+.ncr input:focus{border-bottom-color:var(--acc)}
+.ncb{background:var(--ink);color:var(--onink);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:500;flex:none}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--onink);padding:11px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -540,7 +546,7 @@ function openBlock(ctx,id,s,e){
  if(rec.length)h+='<div class="lb">אחרונים</div><div class="chips">'+rec.map((r,i)=>`<button class="chip" data-act="rec" data-i="${i}"><i style="background:${cat(r.c).c}"></i>${esc(r.t)}</button>`).join('')+'</div>';
  h+=`<div class="lb">שעות</div><div class="tm"><div class="tb"><div class="k">התחלה</div><div class="v"><button data-act="tm" data-f="s" data-d="1" aria-label="מאוחר יותר">+</button><b id="vs"></b><button data-act="tm" data-f="s" data-d="-1" aria-label="מוקדם יותר">−</button></div></div><div class="tb"><div class="k">סיום</div><div class="v"><button data-act="tm" data-f="e" data-d="1" aria-label="מאוחר יותר">+</button><b id="ve"></b><button data-act="tm" data-f="e" data-d="-1" aria-label="מוקדם יותר">−</button></div></div></div><div class="dur" id="vd"></div>`;
  h+='<div class="chips" style="margin-top:10px;justify-content:center">'+[1,2,4,6,12].map(n=>`<button class="chip" data-act="len" data-n="${n}">${durT(n)}</button>`).join('')+'</div>';
- h+='<div class="lb">קטגוריה</div><div class="chips" id="cc">'+S.cats.map(c=>`<button class="chip" data-act="cat" data-c="${c.id}" style="--c:${c.c}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')+'</div>';
+ h+='<div class="lb">קטגוריה</div><div class="chips" id="cc">'+catChips()+'</div><div class="ncw" id="nc" style="display:none"><div class="ncr"><input id="ncn" placeholder="שם הקטגוריה החדשה" maxlength="20" enterkeyhint="done"><button class="ncb" data-act="ncadd">הוספה</button></div><div class="pal" id="ncp"></div></div>';
  h+=`<div class="lb">סימון</div><div class="tg"><button class="s" id="tst" data-act="tstar">★ חשוב</button></div>`;
  if(canMark)h+=`<div class="tg" style="margin-top:8px"><button class="y" id="ty" data-act="tdone" data-v="1">✓ בוצע</button><button class="x" id="tx" data-act="tdone" data-v="0">✕ לא בוצע</button></div>`;
  h+=`<button class="sv" data-act="savebl">${b?'שמירה':'הוספה'}</button><div class="sec">`;
@@ -551,6 +557,8 @@ function openBlock(ctx,id,s,e){
  const bt=$('#bt');bt.addEventListener('input',()=>{SH.t=bt.value;const g=$('#gc');if(g)g.href=gcalUrl()});bt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bt.blur()}});
  if(!b)setTimeout(()=>bt.focus(),260);
 }
+function catChips(){return S.cats.map(c=>`<button class="chip" data-act="cat" data-c="${c.id}" style="--c:${c.c}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')+'<button class="chip nchip" data-act="newcat">+ קטגוריה חדשה</button>'}
+function ncPal(){$('#ncp').innerHTML=PAL.map(p=>`<button data-act="ncol" data-p="${p}" class="${p===SH.nc?'on':''}" style="background:${p}" aria-label="צבע"></button>`).join('')}
 function updBlk(){
  if(!SH||SH.k!=='blk')return;
  $('#vs').textContent=st(SH.s);$('#ve').textContent=st(SH.e);$('#vd').textContent=durT(SH.e-SH.s);
@@ -647,6 +655,9 @@ document.addEventListener('click',e=>{
   case 'tm':{const dd=+ds.d;if(ds.f==='s'){const v=SH.s+dd;if(v>=SH.lo&&v<SH.e)SH.s=v}else{const v=SH.e+dd;if(v<=SH.hi&&v>SH.s)SH.e=v}updBlk();break}
   case 'len':{const v=SH.s+(+ds.n);if(v<=SH.hi){SH.e=v}else{SH.e=SH.hi;toast('אין מספיק זמן פנוי, נכנס עד '+st(SH.hi))}updBlk();break}
   case 'cat':SH.c=ds.c;updBlk();break;
+  case 'newcat':{const w=$('#nc');if(w.style.display!=='none'){w.style.display='none';break}const used=S.cats.map(c=>c.c);SH.nc=PAL.find(p=>!used.includes(p))||PAL[0];ncPal();w.style.display='block';const i=$('#ncn');i.value='';i.focus();i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addNewCat()}};break}
+  case 'ncol':SH.nc=ds.p;ncPal();break;
+  case 'ncadd':addNewCat();break;
   case 'tstar':SH.star=!SH.star;updBlk();break;
   case 'tdone':{const v=ds.v==='1';SH.done=SH.done===v?null:v;updBlk();break}
   case 'savebl':saveBlk();break;
@@ -669,7 +680,7 @@ document.addEventListener('click',e=>{
   case 'cdel':{const used=Object.values(S.days).some(d=>d.blocks.some(b=>b.c===ds.c))||Object.values(S.tpl).some(d=>d.blocks.some(b=>b.c===ds.c));
    const del=()=>{S.cats=S.cats.filter(x=>x.id!==ds.c);save();openCats(1);render()};
    if(used)ask('יש קוביות בקטגוריה הזו. הן יישארו, אבל באפור. למחוק?','למחוק',del,()=>openCats(1));else del();break}
-  case 'cadd':{const used=S.cats.map(c=>c.c);S.cats.push({id:uid(),n:'חדשה',c:PAL.find(p=>!used.includes(p))||PAL[0]});save();openCats(1);render();break}
+  case 'cadd':{const used=S.cats.map(c=>c.c),id=uid();S.cats.push({id,n:'חדשה',c:PAL.find(p=>!used.includes(p))||PAL[0]});save();openCats(1);render();const i=document.querySelector(`[data-cid="${id}"]`);if(i){i.select();i.focus()}break}
   case 'askok':{const f=SH.fn;f();break}
   case 'askno':{const f=SH.back;if(f)f();else closeSheet();break}
   case 'export':doExport();break;
@@ -677,6 +688,12 @@ document.addEventListener('click',e=>{
   case 'reset':ask('להחזיר את היום הזה למערכת הקבועה? השינויים של היום יימחקו.','להחזיר',()=>{delete S.days[sel];save();closeSheet();render()});break;
  }
 });
+function addNewCat(){
+ const n=$('#ncn').value.trim();if(!n){toast('צריך לכתוב שם');$('#ncn').focus();return}
+ if(S.cats.some(c=>c.n===n)){toast('כבר יש קטגוריה בשם הזה');return}
+ const c={id:uid(),n,c:SH.nc||PAL[0]};S.cats.push(c);save();SH.c=c.id;
+ $('#cc').innerHTML=catChips();$('#nc').style.display='none';updBlk();toast('נוספה: '+n);
+}
 function addFree(ctx,d,from){
  const blocks=d.blocks;let s=Math.max(0,Math.min(47,from));
  while(s<48&&!limits(blocks,s))s++;

@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F3EF;--card:#FFFFFF;--card2:#ECEBE6;--line:rgba(20,20,30,.08);--line2:rgba(20,20,30,.14);--text:#18181C;--mute:#6C6C74;--faint:#A6A6AD;--acc:#F2552C;--accb:rgba(242,85,44,.12);--ink:#18181C;--onink:#FFFFFF;--ok:#1F9D6B;--no:#D6453A;--H:30px}
-html.dk{--bg:#111214;--card:#1B1C1F;--card2:#232428;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--text:#EDEDEF;--mute:#9B9BA3;--faint:#5E5E66;--acc:#FF6B43;--accb:rgba(255,107,67,.16);--ink:#EDEDEF;--onink:#111214;--ok:#3CC58C;--no:#F06A5E}
+:root{--bg:#F4F3EF;--card:#FFFFFF;--card2:#ECEBE6;--line:rgba(20,20,30,.08);--line2:rgba(20,20,30,.14);--text:#18181C;--mute:#6C6C74;--faint:#A6A6AD;--acc:#F2552C;--accb:rgba(242,85,44,.12);--ink:#18181C;--onink:#FFFFFF;--ok:#1F9D6B;--mid:#A26C00;--no:#D6453A;--H:30px}
+html.dk{--bg:#111214;--card:#1B1C1F;--card2:#232428;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--text:#EDEDEF;--mute:#9B9BA3;--faint:#5E5E66;--acc:#FF6B43;--accb:rgba(255,107,67,.16);--ink:#EDEDEF;--onink:#111214;--ok:#3CC58C;--mid:#E8A317;--no:#F06A5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Rubik,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body{overscroll-behavior-y:contain}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 input{font:inherit;color:inherit}
 #app{max-width:560px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
-.dt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 2px 12px}
+.dt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 12px}
 .dt h1{font-size:24px;font-weight:600;margin:0;letter-spacing:-.2px}
 .dt .tag{font-size:13px;color:var(--acc);font-weight:500;background:var(--accb);padding:3px 9px;border-radius:99px}
 .dt .tag.m{color:var(--mute);background:var(--card2)}
@@ -212,6 +212,51 @@ html.dk .wc .b{background:var(--cbd)}
 .ncr input{flex:1;border:0;border-bottom:1.5px solid var(--line2);background:none;font-size:16px;padding:8px 2px;outline:none;min-width:0}
 .ncr input:focus{border-bottom-color:var(--acc)}
 .ncb{background:var(--ink);color:var(--onink);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:500;flex:none}
+.hr{display:flex;align-items:center;gap:8px}
+/* projects */
+.pch{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.pch::-webkit-scrollbar{display:none}
+.pch .chip{flex:none;background:var(--card);max-width:220px;min-height:40px}
+.pch .chip b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph1{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:12px 2px 0}
+.ph1 h2{font-size:26px;font-weight:600;margin:0;letter-spacing:-.3px;line-height:1.2;overflow-wrap:anywhere}
+.psub{font-size:15px;color:var(--mute);margin:4px 2px 0}
+.pin{border:0;background:none;outline:none;width:100%;font-size:20px;font-weight:500;padding:4px 0 8px;border-bottom:1.5px solid var(--line2);border-radius:0}
+.pin:focus{border-bottom-color:var(--acc)}
+.pin.nt{font-size:16px;font-weight:400;margin-top:12px}
+.pin::placeholder{color:var(--faint);font-weight:400}
+.pk{font-size:13px;color:var(--mute);margin-bottom:4px}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mk button{min-height:52px;border-radius:14px;background:var(--card2);font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent}
+.mk .y{color:var(--ok)}.mk .h{color:var(--mid)}.mk .n{color:var(--no)}
+.mk .on.y{background:var(--ok);color:#fff}.mk .on.h{background:#D9920F;color:#fff}.mk .on.n{background:var(--no);color:#fff}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.phs button{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--mute);font-size:12px}
+.phs img{width:100%;height:100%;object-fit:cover;display:block}
+.phs .pa{border:1.5px dashed var(--line2);background:none}
+.qk{display:flex;gap:8px;margin-top:10px}
+.qk button{padding:10px 14px;border-radius:99px;background:var(--card2);font-size:14px}
+.cu{display:grid;gap:7px;margin:12px 0}
+.cu button{aspect-ratio:1;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;font-size:16px;color:var(--mute)}
+.cu button small{font-size:11px;line-height:1}
+.cu .y{background:rgba(48,176,124,.2);color:var(--ok)}
+.cu .h{background:rgba(232,163,23,.2);color:var(--mid)}
+.cu .n{background:rgba(230,85,74,.18);color:var(--no)}
+.cu .t{box-shadow:0 0 0 2.5px var(--text);color:var(--text);font-weight:600}
+.cu .w{border:1.5px dashed var(--mid);color:var(--mid)}
+.cu i{position:absolute;bottom:5px;width:5px;height:5px;border-radius:3px;background:var(--mute)}
+.cu u{position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:2px;background:currentColor}
+.sm3{display:flex;justify-content:space-around;font-size:14px;color:var(--mute);margin:4px 0}
+.sm3 b{font-size:20px;font-weight:600;margin-left:5px}
+.pr1{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-right:4px solid var(--c);border-radius:14px;padding:8px 12px;margin:8px 0;width:100%}
+.pr1 .x{flex:1;min-width:0;text-align:right;padding:4px 0}
+.pr1 .x span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr1 .x b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr1 .x b.e{color:var(--faint);font-weight:400}
+.rm{width:42px;height:42px;border-radius:21px;background:var(--card2);display:grid;place-items:center;flex:none;font-size:18px;font-weight:600}
+.rm.y{color:var(--ok)}.rm.h{color:var(--mid)}.rm.n{color:var(--no)}
+.rm.on.y{background:var(--ok);color:#fff}.rm.on.h{background:#D9920F;color:#fff}.rm.on.n{background:var(--no);color:#fff}
+.big{width:100%;max-height:66vh;object-fit:contain;border-radius:14px;background:var(--card2);display:block}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--onink);padding:11px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -221,10 +266,11 @@ html.dk .wc .b{background:var(--cbd)}
 <nav id="nav"></nav>
 <div id="sh"><div class="ov" data-act="close"></div><div class="pn" id="pn"></div></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="phf" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
 const KEY='time.v1';
-const APP_V='4';
+const APP_V='5';
 const PAL=['#5B6CFF','#1FA37A','#F08A24','#9B5DE5','#E0457B','#7A8394','#14A3C7','#D4A20B','#E5533D','#6B8E23'];
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const DL=['א','ב','ג','ד','ה','ו','ש'];
@@ -245,6 +291,8 @@ const hrs=n=>{const h=n/2;return (h%1?h.toFixed(1):h)};
 const minT=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;if(!h)return r+' דק\'';if(!r)return h===1?'שעה':h===2?'שעתיים':h+' שעות';return (h===1?'שעה':h+' ש\'')+' ו-'+r+' דק\''};
 function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
 const ICON={
+ proj:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M14 17.2l2.2 2.2 4.3-4.6"/></svg>',
+ gear:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.5 2.6 1.6.9 2.5-.9 1.7 3-2 1.7v1.9l2 1.7-1.7 3-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-3 2-1.7v-1.9l-2-1.7 1.7-3 2.5.9 1.6-.9z"/></svg>',
  day:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6"/></svg>',
  week:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11"/></svg>',
  plus:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -268,7 +316,8 @@ function defaults(){
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.cats||!S.tpl)S=defaults();
-if(S.sleepGoal==null)S.sleepGoal=18;
+function norm(x){if(x.sleepGoal==null)x.sleepGoal=18;if(!Array.isArray(x.projects))x.projects=[];return x}
+norm(S);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('השמירה נכשלה. כדאי לייצא גיבוי')}}
 const cat=id=>S.cats.find(c=>c.id===id)||{id:'?',n:'ללא',c:'#8A8A92'};
 function getDay(k){
@@ -334,12 +383,13 @@ function sleepBot(d,ctx){const n=nightLen(ctx);return `<button class="slp" data-
 function vDay(){
  const t=todayKey(),isT=sel===t,tom=addDays(t,1),isTom=sel===tom,d=getDay(sel),f=nowF(),dt=dateOf(sel);
  const tag=isT?'<span class="tag">היום</span>':isTom?'<span class="tag m">מחר</span>':sel<t?'<span class="tag m">עבר</span>':'';
- let h=`<div class="top"><div class="dt"><h1>${DN[dt.getDay()]}, ${dt.getDate()} ב${MN[dt.getMonth()]}</h1>${tag}</div>${strip(sel,'pick')}</div>`;
+ let h=`<div class="top"><div class="dt"><h1>${DN[dt.getDay()]}, ${dt.getDate()} ב${MN[dt.getMonth()]}</h1><div class="hr">${tag}<button class="ib" data-act="go" data-v="set" aria-label="הגדרות">${ICON.gear}</button></div></div>${strip(sel,'pick')}</div>`;
  const tplEmpty=Object.values(S.tpl).every(x=>!x.blocks.length);
  if(tplEmpty)h+=`<div class="ban"><span>עוד אין מערכת קבועה. מגדירים פעם אחת, והיא נכנסת לבד כל שבוע.</span><button data-act="go" data-v="tpl">להגדיר</button></div>`;
  if(isT&&new Date().getHours()>=19&&!getDay(tom).goal)h+=`<div class="ban"><span>ערב. מתכננים את מחר?</span><button data-act="pick" data-k="${tom}">לתכנן</button></div>`;
  const gl=isT?'המטרה של היום':isTom?'המטרה של מחר':'מטרה';
  h+=`<div class="card goal${d.goal?'':' empty'}"><div style="flex:1"><div class="k">${gl}</div><input id="goal" maxlength="80" placeholder="${isTom?'מה הדבר האחד שמחר חייב לקרות?':'משפט אחד, לא חובה'}" value="${esc(d.goal)}"></div></div>`;
+ h+=projRows(sel);
  const stars=d.blocks.filter(b=>b.star);
  if(stars.length)h+='<div class="stars">'+stars.map(b=>`<button class="st${b.done===true?' dn':''}" data-act="edit" data-ctx="${sel}" data-id="${b.id}"><span class="star">★</span><b>${esc(b.t)}</b><span>${st(b.s)}</span></button>`).join('')+'</div>';
  let [lo,hi]=rangeOf(d),S0=lo;
@@ -454,25 +504,25 @@ function vTpl(){
  return h;
 }
 function vSet(){
- return `<div class="top"><div class="dt"><h1>הגדרות</h1></div></div>
+ return `<div class="top"><div class="dt"><h1>הגדרות</h1><button class="pill" data-act="go" data-v="day">סיום</button></div></div>
  <div class="grp"><button class="row" data-act="go" data-v="tpl">מערכת קבועה <span>שעות קבועות ושינה לכל יום</span></button><button class="row" data-act="sgoal">יעד שינה <span>${durT(S.sleepGoal)} = ציון 100</span></button><button class="row" data-act="cats">קטגוריות וצבעים <span>${S.cats.length}</span></button></div>
  <div class="grp"><button class="row" data-act="export">ייצוא גיבוי <span>קובץ לשמירה</span></button><button class="row" data-act="import">ייבוא גיבוי <span>מחליף את הנתונים</span></button></div>
- <div class="note">הנתונים שמורים רק בטלפון הזה, בתוך הדפדפן. ניקוי נתוני הדפדפן מוחק אותם, אז כדאי לייצא גיבוי פעם בשבוע.</div>
+ <div class="note">הנתונים שמורים רק בטלפון הזה, בתוך הדפדפן, כולל התמונות של הפרויקטים. ניקוי נתוני הדפדפן מוחק אותם, אז כדאי לייצא גיבוי פעם בשבוע.</div>
  <div class="note">גרסה ${APP_V}. האפליקציה בודקת לבד אם יש גרסה חדשה בכל פתיחה.</div>
  <div class="note">התקנה כאפליקציה: בכרום, תפריט ⋮ ואז "הוספה למסך הבית".</div>
  <input type="file" id="imp" accept=".json,application/json" style="display:none">`;
 }
 function navHtml(){
- const it=(v,ic,l)=>`<button class="${view===v||(v==='set'&&view==='tpl')?'on':''}" data-act="go" data-v="${v}">${ICON[ic]}${l}</button>`;
- return `<div class="in">${it('day','day','יום')}${it('week','week','שבוע')}<button class="fab" data-act="add" aria-label="הוספה">${ICON.plus}</button>${it('sum','sum','סיכום')}${it('set','set','הגדרות')}</div>`;
+ const it=(v,ic,l)=>`<button class="${view===v?'on':''}" data-act="go" data-v="${v}">${ICON[ic]}${l}</button>`;
+ return `<div class="in">${it('day','day','יום')}${it('week','week','שבוע')}<button class="fab" data-act="add" aria-label="הוספה">${ICON.plus}</button>${it('sum','sum','סיכום')}${it('proj','proj','פרויקטים')}</div>`;
 }
 
 /* ---------- render ---------- */
 function render(){
  const app=$('#app');
- app.innerHTML=view==='day'?vDay():view==='week'?vWeek():view==='sum'?vSum():view==='tpl'?vTpl():vSet();
+ app.innerHTML=view==='day'?vDay():view==='week'?vWeek():view==='sum'?vSum():view==='tpl'?vTpl():view==='proj'?vProj():vSet();
  $('#nav').innerHTML=navHtml();
- bindTl();bindStrip();
+ bindTl();bindStrip();bindProj(app);
  const g=$('#goal');if(g)g.addEventListener('input',()=>{const d=ensureDay(sel);d.goal=g.value.trim();save();g.closest('.goal').classList.toggle('empty',!d.goal)});
  const im=$('#imp');if(im)im.addEventListener('change',doImport);
 }
@@ -647,7 +697,7 @@ document.addEventListener('click',e=>{
   case 'past':showPast=!showPast;render();break;
   case 'edit':openBlock(ds.ctx,ds.id);break;
   case 'done':{e.stopPropagation();const d=ensureDay(ds.ctx),b=d.blocks.find(x=>x.id===ds.id)||d.blocks.find(x=>x.id==='t'+ds.id);if(!b)break;b.done=b.done==null?true:b.done===true?false:null;save();render();break}
-  case 'add':{if(view==='tpl'){const d=S.tpl[tplWd];addFree('tpl:'+tplWd,d,d.wake);break}
+  case 'add':{if(view==='proj'){openProj();break}if(view==='tpl'){const d=S.tpl[tplWd];addFree('tpl:'+tplWd,d,d.wake);break}
    if(view!=='day'){view='day';render()}
    const d=getDay(sel),f=sel===todayKey()?Math.ceil(nowF()):d.wake;addFree(sel,d,f);break}
   case 'addat':{const d=getDay(sel);addFree(sel,d,+ds.s);break}
@@ -685,6 +735,22 @@ document.addEventListener('click',e=>{
   case 'cadd':{const used=S.cats.map(c=>c.c),id=uid();S.cats.push({id,n:'חדשה',c:PAL.find(p=>!used.includes(p))||PAL[0]});save();openCats(1);render();const i=document.querySelector(`[data-cid="${id}"]`);if(i){i.select();i.focus()}break}
   case 'askok':{const f=SH.fn;f();break}
   case 'askno':{const f=SH.back;if(f)f();else closeSheet();break}
+  case 'psel':pSel=ds.p;scrollTo(0,0);render();break;
+  case 'pnew':openProj();break;
+  case 'pedit':openProj(ds.p);break;
+  case 'plen':SH.len=Math.max(SH.min,Math.min(365,ds.n?+ds.n:SH.len+(+ds.d)));updProj();break;
+  case 'pstart':SH.start=ds.k;updProj();break;
+  case 'pcol':SH.c=ds.c;updProj();break;
+  case 'psave':saveProj();break;
+  case 'pdel':{const id=SH.id;ask('למחוק את הפרויקט, עם כל הימים והתמונות? אי אפשר לשחזר.','למחוק',()=>{const p=pj(id);if(p)Object.values(p.days).forEach(r=>(r.ph||[]).forEach(phDel));S.projects=S.projects.filter(x=>x.id!==id);pSel=null;save();closeSheet();render();toast('הפרויקט נמחק')},()=>openProj(id,1));break}
+  case 'pday':openPDay(ds.p,ds.k);break;
+  case 'pmk':{const p=pj(ds.p);if(!p||!canMark(p,ds.k)){toast('היום הזה כבר ננעל');render();break}const r=pRec(p,ds.k,1);if(r.r===ds.r)delete r.r;else r.r=ds.r;save();render();if(SH&&SH.k==='pday')openPDay(ds.p,ds.k,1);break}
+  case 'pq':{const p=pj(ds.p);pRec(p,ds.k,1).t=ds.t;save();render();if(SH&&SH.k==='pday')openPDay(ds.p,ds.k,1);break}
+  case 'pres':{const p=pj(ds.p);p.res=p.res===ds.r?null:ds.r;save();render();break}
+  case 'phadd':phTo={p:ds.p,k:ds.k};$('#phf').value='';$('#phf').click();break;
+  case 'phv':openPh(ds.p,ds.k,ds.i,!!(SH&&SH.k==='pday'));break;
+  case 'phback':openPDay(SH.p,SH.d,1);break;
+  case 'phdel':{const {p,d,i,b}=SH,back=()=>b?openPDay(p,d,1):closeSheet();ask('למחוק את התמונה?','למחוק',()=>{const r=pRec(pj(p),d,1);r.ph=(r.ph||[]).filter(x=>x!==i);phDel(i);save();render();back()},()=>openPh(p,d,i,b,1));break}
   case 'export':doExport();break;
   case 'import':$('#imp').click();break;
   case 'reset':ask('להחזיר את היום הזה למערכת הקבועה? השינויים של היום יימחקו.','להחזיר',()=>{delete S.days[sel];save();closeSheet();render()});break;
@@ -702,14 +768,134 @@ function addFree(ctx,d,from){
  if(s>=48){toast('אין זמן פנוי מהשעה הזו');return}
  const L=limits(blocks,s);openBlock(ctx,null,s,Math.min(s+2,L.hi));
 }
-function doExport(){
- const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');
- a.href=URL.createObjectURL(b);a.download='time-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove();toast('הגיבוי ירד');
+async function doExport(){
+ const out=JSON.parse(JSON.stringify(S)),ids=[];let miss=0;
+ out.projects.forEach(p=>Object.values(p.days).forEach(r=>ids.push(...(r.ph||[]))));
+ if(ids.length){out.photos={};toast('מכין גיבוי עם '+ids.length+' תמונות');
+  for(const i of ids){try{const f=await phGet(i);if(!f)throw 0;out.photos[i]=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(f)})}catch(_){miss++}}}
+ const b=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download='time-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove();toast(miss?'הגיבוי ירד, בלי '+miss+' תמונות שלא נקראו':'הגיבוי ירד');
 }
 function doImport(e){
  const f=e.target.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.cats||!x.tpl||!x.days)throw 0;ask('הייבוא יחליף את כל הנתונים הנוכחיים. להמשיך?','לייבא',()=>{S=x;save();closeSheet();render();toast('הגיבוי נטען')})}catch(_){toast('הקובץ לא נראה כמו גיבוי של time')}};
+ r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.cats||!x.tpl||!x.days)throw 0;ask('הייבוא יחליף את כל הנתונים הנוכחיים. להמשיך?','לייבא',async()=>{const ph=x.photos||{};delete x.photos;let bad=0;
+  for(const i in ph){try{await phPut(i,await (await fetch(ph[i])).blob())}catch(_){bad++}}
+  S=norm(x);pSel=null;save();closeSheet();render();toast(bad?bad+' תמונות לא נטענו':'הגיבוי נטען')})}catch(_){toast('הקובץ לא נראה כמו גיבוי של time')}};
  r.readAsText(f);e.target.value='';
+}
+
+/* ---------- projects ----------
+   S.projects = [{id,n:המטרה,c:צבע,start,len,res,days:{'YYYY-MM-DD':{t:משימה,r:'y'|'h'|'n',note,ph:[מזהי תמונות]}}}]
+   התמונות עצמן ב-IndexedDB (מסד נתונים בתוך הדפדפן), לא ב-localStorage */
+let pSel=null,phTo=null;
+const RL={y:'הצלחתי',h:'חלקי',n:'לא'},RI={y:ICON.ok,h:'<b style="font-size:18px;line-height:14px">~</b>',n:ICON.no};
+const pj=id=>S.projects.find(p=>p.id===id);
+const pEnd=p=>addDays(p.start,p.len-1);
+const pIn=(p,k)=>k>=p.start&&k<=pEnd(p);
+const dDiff=(a,b)=>Math.round((dateOf(b)-dateOf(a))/864e5);
+const canMark=(p,k)=>pIn(p,k)&&(k===todayKey()||k===addDays(todayKey(),-1));
+function pRec(p,k,mk){if(mk&&!p.days[k])p.days[k]={};return p.days[k]||{}}
+function pSt(p,k){const r=pRec(p,k).r,t=todayKey();if(r)return r;if(k===t)return 't';if(k>t)return 'f';return k===addDays(t,-1)?'w':'n'}
+const mkBtns=(p,k)=>`<div class="mk">${['y','h','n'].map(r=>`<button class="${r}${pRec(p,k).r===r?' on':''}" aria-pressed="${pRec(p,k).r===r}" data-act="pmk" data-p="${esc(p.id)}" data-k="${k}" data-r="${r}">${RI[r]}${RL[r]}</button>`).join('')}</div>`;
+const pInp=(p,k,f,ph)=>`<input class="pin${f==='note'?' nt':''}" data-pf="${f}" data-p="${esc(p.id)}" data-k="${k}" maxlength="${f==='note'?300:100}" placeholder="${ph}" aria-label="${ph}" value="${esc(pRec(p,k)[f])}">`;
+const phRow=(p,k)=>`<div class="phs">${(pRec(p,k).ph||[]).map(i=>`<button data-act="phv" data-p="${esc(p.id)}" data-k="${k}" data-i="${esc(i)}" aria-label="תמונה"><img data-ph="${esc(i)}" alt=""></button>`).join('')}<button class="pa" data-act="phadd" data-p="${esc(p.id)}" data-k="${k}">+ תמונה</button></div>`;
+function quick(p,k){const y=pRec(p,addDays(k,-1)).t;return `<div class="qk">${y&&y!=='מנוחה'?`<button data-act="pq" data-p="${esc(p.id)}" data-k="${k}" data-t="${esc(y)}">כמו ביום שלפני</button>`:''}<button data-act="pq" data-p="${esc(p.id)}" data-k="${k}" data-t="מנוחה">מנוחה</button></div>`}
+function projRows(k){
+ const t=todayKey(),eve=k===t&&new Date().getHours()>=19;let h='';
+ for(const p of S.projects){if(!pIn(p,k))continue;const s=pSt(p,k),r=pRec(p,k),A=`data-p="${esc(p.id)}" data-k="${k}"`,tm=addDays(k,1);
+  h+=`<div class="pr1" style="--c:${esc(p.c)}"><button class="x" data-act="pday" ${A}><span>${esc(p.n)} · יום ${dDiff(p.start,k)+1}/${p.len}</span><b class="${r.t?'':'e'}">${esc(r.t)||(k>=t?'לכתוב משימה':'בלי משימה')}</b></button>`;
+  if(r.r||s==='n')h+=`<button class="rm on ${s}" data-act="pday" ${A} aria-label="${RL[s]}">${RI[s]}</button>`;
+  else if(canMark(p,k))h+=['y','h','n'].map(x=>`<button class="rm ${x}" data-act="pmk" ${A} data-r="${x}" aria-label="${RL[x]}">${RI[x]}</button>`).join('');
+  h+='</div>';
+  if(eve&&pIn(p,tm)&&!pRec(p,tm).t)h+=`<div class="ban"><span>מה המשימה של מחר ב${'"'+esc(p.n)+'"'}?</span><button data-act="pday" data-p="${esc(p.id)}" data-k="${tm}">לכתוב</button></div>`;
+ }
+ return h;
+}
+function vProj(){
+ const t=todayKey(),L=[...S.projects].sort((a,b)=>(pEnd(a)<t)-(pEnd(b)<t));
+ let h=`<div class="top"><div class="dt"><h1>פרויקטים</h1><button class="pill" data-act="pnew">+ חדש</button></div>`;
+ if(!L.length)return h+`</div><div class="card" style="text-align:center;padding:34px 20px"><h2 style="font-size:22px;font-weight:600;margin:0 0 8px">מטרה אחת, 30 ימים</h2><div class="note" style="margin-bottom:18px">בוחרים מטרה ומספר ימים. כל יום הוא קובייה, ובסוף היום מסמנים אותה.</div><button class="sv" style="margin:0" data-act="pnew">פרויקט חדש</button></div>`;
+ const p=pj(pSel)||L[0];pSel=p.id;
+ if(L.length>1)h+=`<div class="pch">${L.map(x=>`<button class="chip${x===p?' on':''}" style="--c:${esc(x.c)}" data-act="psel" data-p="${esc(x.id)}"><i style="background:${esc(x.c)}"></i><b>${esc(x.n)}</b></button>`).join('')}</div>`;
+ h+='</div>';
+ const end=pEnd(p),ks=[...Array(p.len)].map((_,i)=>addDays(p.start,i)),n=dDiff(p.start,t)+1,y=addDays(t,-1),tm=addDays(t,1),ed=dateOf(end);
+ h+=`<div class="ph1"><h2>${esc(p.n)}</h2><button class="pill" data-act="pedit" data-p="${esc(p.id)}">עריכה</button></div><div class="psub">${n<1?(n===0?'מתחיל מחר':'מתחיל בעוד '+(1-n)+' ימים'):t>end?'הסתיים ב-'+ed.getDate()+'.'+(ed.getMonth()+1):n===p.len?'יום '+n+' מתוך '+p.len+' · היום האחרון':'יום '+n+' מתוך '+p.len+' · עד '+ed.getDate()+'.'+(ed.getMonth()+1)}</div>`;
+ if(pIn(p,y)&&!pRec(p,y).r)h+=`<div class="card"><div class="pk">אתמול עוד לא סומן. בחצות הוא ייחשב "לא".</div>${pRec(p,y).t?`<b style="font-weight:500">${esc(pRec(p,y).t)}</b>`:''}${mkBtns(p,y)}</div>`;
+ if(t>end)h+=`<div class="card"><div class="pk">הגעת למטרה?</div><div class="mk" style="grid-template-columns:1fr 1fr"><button class="y${p.res==='y'?' on':''}" data-act="pres" data-p="${esc(p.id)}" data-r="y">כן, הגעתי</button><button class="n${p.res==='n'?' on':''}" data-act="pres" data-p="${esc(p.id)}" data-r="n">לא הפעם</button></div></div>`;
+ if(pIn(p,t))h+=`<div class="card" style="border-right:4px solid ${esc(p.c)}"><div class="pk">המשימה של היום</div>${pInp(p,t,'t','מה עושים היום?')}${mkBtns(p,t)}${pInp(p,t,'note','איך היה? (לא חובה)')}${phRow(p,t)}</div>`;
+ if(pIn(p,tm))h+=`<div class="card"><div class="pk">המשימה של מחר</div>${pInp(p,tm,'t','מה עושים מחר?')}${pRec(p,tm).t?'':quick(p,tm)}</div>`;
+ const c={y:0,h:0,n:0};ks.forEach(k=>{const s=pSt(p,k);if(c[s]!=null)c[s]++});
+ h+=`<div class="cu" style="grid-template-columns:repeat(${p.len>30?7:6},1fr)">${ks.map((k,i)=>{const s=pSt(p,k),r=pRec(p,k);return `<button class="${s}${k===t?' t':''}" data-act="pday" data-p="${esc(p.id)}" data-k="${k}" aria-label="יום ${i+1}${RL[s]?', '+RL[s]:''}">${RL[s]?RI[s]+`<small>${i+1}</small>`:i+1}${s==='f'&&r.t?'<i></i>':''}${(r.ph||[]).length?'<u></u>':''}</button>`}).join('')}</div>`;
+ h+=`<div class="sm3"><span><b style="color:var(--ok)">${c.y}</b>הצלחתי</span><span><b style="color:var(--mid)">${c.h}</b>חלקי</span><span><b style="color:var(--no)">${c.n}</b>לא</span></div>`;
+ return h;
+}
+function openPDay(id,k,inplace){
+ const p=pj(id);if(!p||!pIn(p,k))return;const t=todayKey(),d=dateOf(k),s=pSt(p,k);SH={k:'pday',p:id,d:k};
+ let h=`<div class="sh-h"><h3>יום ${dDiff(p.start,k)+1} · ${DN[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}</h3><button class="xbtn" data-act="close" aria-label="סגירה">✕</button></div><div class="pk">${esc(p.n)}</div>`;
+ const lock=k<t&&!canMark(p,k);
+ h+=lock?`<div style="font-size:20px;font-weight:500;padding:4px 0">${esc(pRec(p,k).t)||'לא נכתבה משימה'}</div><div class="psub" style="color:var(--${s==='y'?'ok':s==='h'?'mid':'no'})">${pRec(p,k).r?RL[s]:'לא סומן בזמן, נחשב "לא"'}</div>`:pInp(p,k,'t','מה המשימה?');
+ if(canMark(p,k))h+=mkBtns(p,k);
+ if(k>t)h+=quick(p,k);else h+=pInp(p,k,'note','איך היה? (לא חובה)')+phRow(p,k);
+ h+=`<button class="sv" data-act="close">סיום</button>`;
+ if(inplace)$('#pn').innerHTML='<div class="grab"></div>'+h;else openSheet(h);
+ bindProj($('#pn'));
+}
+function openProj(id,inplace){
+ const p=id&&pj(id),t=todayKey(),used=S.projects.map(x=>x.c);
+ SH=p?{k:'proj',id,len:p.len,start:p.start,c:p.c,min:Math.max(1,dDiff(p.start,t)+1>p.len?p.len:dDiff(p.start,t)+1),fix:p.start<=t}:{k:'proj',len:30,start:t,c:PAL.find(c=>!used.includes(c))||PAL[0],min:1};
+ const h=`<div class="sh-h"><h3>${p?'עריכת פרויקט':'פרויקט חדש'}</h3><button class="xbtn" data-act="close" aria-label="סגירה">✕</button></div>
+ <input class="ti" id="pn1" maxlength="60" placeholder="מה המטרה בסוף?" aria-label="המטרה" value="${p?esc(p.n):''}">
+ <div class="lb">כמה ימים</div><div class="tb"><div class="v"><button data-act="plen" data-d="1" aria-label="עוד יום">+</button><b id="plv"></b><button data-act="plen" data-d="-1" aria-label="פחות יום">−</button></div></div><div class="chips" id="plc" style="margin-top:8px"></div>
+ ${SH.fix?'':`<div class="lb">מתחיל</div><div class="chips" id="psc"></div>`}
+ ${p?'':`<div class="lb">המשימה של היום הראשון (לא חובה)</div><input class="pin" id="pt1" maxlength="100" placeholder="מה עושים ביום 1?">`}
+ <div class="lb">צבע</div><div class="pal" id="ppl"></div>
+ <button class="sv" data-act="psave">${p?'שמירה':'להתחיל'}</button>${p?'<div class="sec"><button class="del" data-act="pdel">מחיקת הפרויקט</button></div>':''}`;
+ if(inplace)$('#pn').innerHTML='<div class="grab"></div>'+h;else openSheet(h);
+ updProj();
+}
+function updProj(){
+ const t=todayKey(),tm=addDays(t,1),e=dateOf(addDays(SH.start,SH.len-1)),sun=addDays(t,7-wdOf(t)),o=[[t,'היום'],[tm,'מחר']];
+ if(sun!==tm)o.push([sun,'יום ראשון']);if(!o.some(x=>x[0]===SH.start)){const d=dateOf(SH.start);o.push([SH.start,d.getDate()+'.'+(d.getMonth()+1)])}
+ $('#plv').innerHTML=SH.len+` <span style="font-size:14px;color:var(--mute);font-weight:400">${SH.len===1?'יום':'ימים'}, עד ${e.getDate()}.${e.getMonth()+1}</span>`;
+ $('#plc').innerHTML=[7,14,21,30,60,90].filter(n=>n>=SH.min).map(n=>`<button class="chip${n===SH.len?' on':''}" data-act="plen" data-n="${n}">${n}</button>`).join('');
+ const c=$('#psc');if(c)c.innerHTML=o.map(x=>`<button class="chip${x[0]===SH.start?' on':''}" data-act="pstart" data-k="${x[0]}">${x[1]}</button>`).join('');
+ $('#ppl').innerHTML=PAL.map(c=>`<button data-act="pcol" data-c="${c}" class="${c===SH.c?'on':''}" style="background:${c}" aria-label="צבע"></button>`).join('');
+}
+function saveProj(){
+ const n=$('#pn1').value.trim();if(!n){toast('צריך לכתוב מטרה');$('#pn1').focus();return}
+ let p=SH.id&&pj(SH.id);
+ if(p){p.n=n;p.len=SH.len;p.c=SH.c;p.start=SH.start}
+ else{p={id:uid(),n,c:SH.c,start:SH.start,len:SH.len,res:null,days:{}};const f=$('#pt1').value.trim();if(f)p.days[p.start]={t:f};S.projects.push(p)}
+ pSel=p.id;view='proj';save();closeSheet();scrollTo(0,0);render();
+}
+function bindProj(root){
+ root.querySelectorAll('[data-pf]').forEach(i=>{
+  i.addEventListener('input',()=>{const p=pj(i.dataset.p);if(!p)return;pRec(p,i.dataset.k,1)[i.dataset.pf]=i.value.trim();save()});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()});
+  if(root.id==='pn')i.addEventListener('input',()=>render());
+ });
+ root.querySelectorAll('img[data-ph]').forEach(async m=>{try{const u=await phUrl(m.dataset.ph);if(u)m.src=u}catch(_){}});
+}
+/* photos */
+const phC=new Map();let phDb=null;
+function phOpen(){return phDb||(phDb=new Promise((y,n)=>{const r=indexedDB.open('time.media',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');r.onsuccess=()=>y(r.result);r.onerror=()=>{phDb=null;n(r.error)}}))}
+async function phTx(m,f){const d=await phOpen();return new Promise((y,n)=>{const t=d.transaction('ph',m),q=f(t.objectStore('ph'));t.oncomplete=()=>y(q.result);t.onerror=t.onabort=()=>n(t.error)})}
+const phGet=i=>phTx('readonly',o=>o.get(i)),phPut=(i,b)=>phTx('readwrite',o=>o.put(b,i));
+function phDel(i){phC.delete(i);phTx('readwrite',o=>o.delete(i)).catch(()=>{})}
+async function phUrl(i){if(!phC.has(i)){const b=await phGet(i);if(!b)return null;phC.set(i,URL.createObjectURL(b))}return phC.get(i)}
+async function shrink(f){const b=await createImageBitmap(f,{imageOrientation:'from-image'}),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*z);c.height=Math.round(b.height*z);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return new Promise((y,n)=>c.toBlob(x=>x?y(x):n(),'image/jpeg',.8))}
+$('#phf').addEventListener('change',async e=>{
+ const to=phTo,fs=[...e.target.files];if(!to||!fs.length)return;let bad=0;
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ for(const f of fs){try{const i=uid()+uid();await phPut(i,await shrink(f));const p=pj(to.p);if(!p){phDel(i);return}const r=pRec(p,to.k,1);(r.ph=r.ph||[]).push(i);save()}catch(_){bad++}}
+ render();if(SH&&SH.k==='pday'&&SH.p===to.p&&SH.d===to.k)openPDay(to.p,to.k,1);
+ toast(bad?bad+' תמונות לא נשמרו':'נשמר');
+});
+function openPh(p,d,i,b,inplace){
+ const h=`<img class="big" data-ph="${esc(i)}" alt="תמונה מהיום"><div class="sec"><button data-act="${b?'phback':'close'}">חזרה</button><button class="del" data-act="phdel">מחיקה</button></div>`;
+ const on=b||inplace;SH={k:'ph',p,d,i,b};
+ if(on)$('#pn').innerHTML='<div class="grab"></div>'+h;else openSheet(h);
+ bindProj($('#pn'));
 }
 
 /* ---------- pwa bits ---------- */
@@ -734,7 +920,7 @@ function checkUpdate(){
  }).catch(()=>{});
 }
 checkUpdate();
-setInterval(()=>{if(view==='day'&&sel===todayKey()&&!SH&&!dragging&&document.activeElement.id!=='goal')render()},30000);
+setInterval(()=>{if(view==='proj'&&!SH&&todayKey()!==lastDay){lastDay=todayKey();sel=lastDay;render()}if(view==='day'&&sel===todayKey()&&!SH&&!dragging&&document.activeElement.id!=='goal')render()},30000);
 let lastDay=todayKey();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkUpdate();const t=todayKey();if(t!==lastDay){if(sel===lastDay)sel=t;lastDay=t}if(!SH)render()}});
 </script>
